@@ -217,8 +217,8 @@
   id="opening-cover"
   class="fixed inset-0 z-10 flex items-center justify-center overflow-y-auto p-4 sm:p-8"
   style="background-image:
-  linear-gradient(180deg, rgba(216, 125, 21, 0.9) 0%, rgb(255, 255, 255) 100%),
-  url('angkor-wat-05-720x1080.jpg');"
+    linear-gradient(180deg, rgba(216, 125, 21, 0.9) 0%, rgb(255, 255, 255) 100%),
+    url('angkor-wat-05-720x1080.jpg');"
 >
   <!-- Ornate Lace Envelope Frame -->
   <div
@@ -266,17 +266,6 @@
         <p class="mt-2 font-battambang text-xs text-ink/70">
           ចូលរួមជាកិត្តិយសក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ
         </p>
-
-        <!-- ប៊ូតុងអានឈ្មោះ -->
-        <div class="mt-3 flex justify-center">
-          <button
-            id="speak-guest-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-white/90 px-3.5 py-1.5 font-battambang text-xs font-bold text-maroonDeep transition hover:bg-white"
-          >
-            <span>🔊 អានឈ្មោះ</span>
-          </button>
-        </div>
       </div>
 
       <!-- Date & Location -->
@@ -303,27 +292,30 @@
         </button>
       </div>
 
-      <!-- បង្កើត Link ផ្ទាល់ខ្លួនសម្រាប់ផ្ញើទៅភ្ញៀវ -->
-      <div class="mx-auto mt-6 max-w-md rounded-2xl border border-gold/40 bg-black/35 p-4 text-left backdrop-blur-sm">
-        <label for="guest-link-input" class="block font-battambang text-xs text-parchment/90">
-          បង្កើត Link ឈ្មោះភ្ញៀវ (?to=):
+      <!-- ផ្ទាំងបង្កើត Link ឈ្មោះ (លាក់ស្វ័យប្រវត្តិពេលភ្ញៀវបើកតាម ?to= ) -->
+      <div
+        id="guest-link-creator"
+        class="mx-auto mt-6 hidden max-w-md rounded-2xl border border-gold/50 bg-parchment/95 p-4 text-left shadow-inner"
+      >
+        <label for="guest-name-input" class="block font-battambang text-xs font-bold text-maroonDeep">
+          បង្កើត Link ផ្ទាល់ខ្លួនសម្រាប់ផ្ញើទៅភ្ញៀវ (មិនបង្ហាញទៅភ្ញៀវទេ)៖
         </label>
         <div class="mt-2 flex gap-2">
           <input
-            id="guest-link-input"
+            id="guest-name-input"
             type="text"
             placeholder="ឧ. លោក វណ្ណា និងភរិយា"
-            class="min-w-0 flex-1 rounded-xl border border-gold/50 bg-parchment px-3 py-2 font-battambang text-sm text-ink outline-none"
+            class="flex-1 rounded-xl border border-gold/50 bg-white px-3 py-2 font-battambang text-sm text-ink outline-none focus:border-maroon"
           />
           <button
             id="copy-guest-link-btn"
             type="button"
-            class="shrink-0 rounded-xl bg-gold px-4 py-2 font-battambang text-xs sm:text-sm font-bold text-maroonDeep transition hover:bg-goldBright"
+            class="rounded-xl bg-maroon px-4 py-2 font-battambang text-xs font-bold text-parchment transition hover:bg-maroonDeep"
           >
             ចម្លង Link
           </button>
         </div>
-        <p id="guest-link-preview" class="mt-2 break-all font-mono text-[11px] text-parchment/80"></p>
+        <p id="guest-link-preview" class="mt-2 break-all font-mono text-[11px] text-ink/70"></p>
       </div>
     </div>
   </div>
@@ -332,19 +324,33 @@
 <script>
   (() => {
     const params = new URLSearchParams(window.location.search);
-    const initialGuest = (params.get("to") ?? "").trim();
+    const guestParam = (params.get("to") ?? "").trim();
+    const isHostMode = params.get("host") === "1" || params.get("admin") === "1";
 
     const guestDisplay = document.getElementById("guest-name-display");
-    const guestInput = document.getElementById("guest-link-input");
-    const linkPreview = document.getElementById("guest-link-preview");
+    const creatorBox = document.getElementById("guest-link-creator");
+    const nameInput = document.getElementById("guest-name-input");
     const copyBtn = document.getElementById("copy-guest-link-btn");
-    const speakBtn = document.getElementById("speak-guest-btn");
+    const previewEl = document.getElementById("guest-link-preview");
+    const cover = document.getElementById("opening-cover");
     const openBtn = document.getElementById("open-invitation-btn");
-    const coverSection = document.getElementById("opening-cover");
+
+    // ១. អានឈ្មោះពី URL (?to=)
+    if (guestParam) {
+      guestDisplay.textContent = guestParam;
+      document.title = `ធៀបការជូន ${guestParam}`;
+    }
+
+    // ២. លាក់ផ្ទាំងបង្កើត Link នៅពេលផ្ញើទៅភ្ញៀវ (បង្ហាញតែពេលគ្មាន ?to= ឬមាន ?host=1)
+    const shouldShowCreator = !guestParam || isHostMode;
+    if (creatorBox && shouldShowCreator) {
+      creatorBox.classList.remove("hidden");
+    }
 
     function buildGuestUrl(name) {
       const url = new URL(window.location.href);
-      url.hash = "";
+      url.searchParams.delete("host");
+      url.searchParams.delete("admin");
       const clean = name.trim();
       if (clean) {
         url.searchParams.set("to", clean);
@@ -354,75 +360,55 @@
       return url.toString();
     }
 
-    function syncGuestUI(name) {
-      const clean = name.trim();
-      guestDisplay.textContent = clean || "ភ្ញៀវកិត្តិយស";
-      linkPreview.textContent = buildGuestUrl(clean);
-      if (clean) {
-        document.title = `ធៀបការជូន ${clean}`;
-      }
+    function syncCreator() {
+      if (!nameInput || !previewEl) return;
+      const clean = nameInput.value.trim();
+      guestDisplay.textContent = clean || guestParam || "ភ្ញៀវកិត្តិយស";
+      previewEl.textContent = buildGuestUrl(clean);
     }
 
-    if (initialGuest) {
-      guestInput.value = initialGuest;
+    if (nameInput) {
+      nameInput.value = guestParam;
+      syncCreator();
+      nameInput.addEventListener("input", syncCreator);
     }
-    syncGuestUI(initialGuest);
 
-    guestInput.addEventListener("input", () => syncGuestUI(guestInput.value));
+    if (copyBtn && nameInput) {
+      copyBtn.addEventListener("click", async () => {
+        const shareUrl = buildGuestUrl(nameInput.value);
+        let copied = false;
 
-    copyBtn.addEventListener("click", async () => {
-      const shareUrl = buildGuestUrl(guestInput.value);
-      let copied = false;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+            copied = true;
+          }
+        } catch (_) {
+          copied = false;
+        }
 
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        copied = true;
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = shareUrl;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        copied = document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
+        if (!copied) {
+          const ta = document.createElement("textarea");
+          ta.value = shareUrl;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
 
-      copyBtn.textContent = copied ? "បានចម្លង!" : "ចម្លងដោយដៃ";
-      setTimeout(() => (copyBtn.textContent = "ចម្លង Link"), 1800);
-    });
+        copyBtn.textContent = copied ? "បានចម្លង!" : "ចម្លងដោយដៃ";
+        setTimeout(() => (copyBtn.textContent = "ចម្លង Link"), 1800);
+      });
+    }
 
-    speakBtn.addEventListener("click", () => {
-      const name = guestDisplay.textContent.trim();
-      if (!("speechSynthesis" in window)) {
-        speakBtn.textContent = "Browser មិនគាំទ្រសំឡេង";
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(`សូមគោរពអញ្ជើញ ${name}`);
-      const voices = window.speechSynthesis.getVoices();
-      const khmerVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("km"));
-      if (khmerVoice) {
-        utterance.voice = khmerVoice;
-        utterance.lang = khmerVoice.lang;
-      } else {
-        utterance.lang = "km-KH";
-      }
-
-      speakBtn.textContent = "🔈 កំពុងអាន...";
-      utterance.onend = () => (speakBtn.textContent = "🔊 អានឈ្មោះ");
-      utterance.onerror = () => (speakBtn.textContent = "🔊 អានឈ្មោះ");
-      window.speechSynthesis.speak(utterance);
-    });
-
+    // ៣. បើកធៀប
     openBtn?.addEventListener("click", () => {
-      window.speechSynthesis?.cancel();
-      coverSection?.classList.add("hidden");
+      cover?.classList.add("hidden");
     });
   })();
 </script>
-
   <!-- ===================================================================== -->
   <!-- SCREEN 2: MAIN INVITATION SECTIONS (in exact requested order)         -->
   <!-- ===================================================================== -->
