@@ -1,0 +1,1243 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ រក្សា & ចន្ទ្រា</title>
+    <!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ — រក្សា &amp; ចន្ទ្រា</title>
+
+  <!-- Google Khmer Fonts: Moul, Noto Serif Khmer, Battambang -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@300;400;700&family=Moul&family=Noto+Serif+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF4E8',
+            parchmentDark: '#F1E5CE',
+            maroon: '#6E141C',
+            maroonDeep: '#490B11',
+            gold: '#C59B27',
+            goldBright: '#D4AF37',
+            ink: '#2E1A14'
+          },
+          fontFamily: {
+            moul: ['Moul', 'serif'],
+          moulpali: ['Moulpali', 'serif'],
+          serifKh: ['"Noto Serif Khmer"', 'serif'],
+          kantumruy: ['"Kantumruy Pro"', 'sans-serif'],
+          hanuman: ['Hanuman', 'serif'],
+          siemreap: ['Siemreap', 'sans-serif'],
+          battambang: ['Battambang', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-parchment: #FAF4E8;
+      --bg-card: #0df747;
+      --maroon: #6E141C;
+      --maroon-deep: #490B11;
+      --gold: #C59B27;
+      --gold-bright: #D4AF37;
+      --ink: #2E1A14;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--ink);
+  font-family: 'Battambang', 'Noto Serif Khmer', sans-serif;
+  overflow-x: hidden;
+  background-attachment: fixed;
+      background-color: var(--bg-parchment);
+      color: var(--ink);
+      font-family: 'Battambang', 'Noto Serif Khmer', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(110, 20, 28, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(197, 155, 39, 0.12) 0%, transparent 50%);
+        background-size: auto, auto, auto, cover;
+        background-position: center;
+        background-attachment: fixed;
+
+    }
+
+    /* Ornate royal double-gold frame */
+    .royal-card {
+     background:
+    linear-gradient(180deg, rgba(216, 125, 21, 0.9) 0%, rgb(255, 255, 255) 100%),
+    url('4.jpg') center / cover no-repeat;
+    border: 3px solid rgb(252, 165, 4);
+    box-shadow:
+    0 18px 45px -18px rgba(73, 11, 17, 0.22),
+    inset 0 0 0 3px rgba(245, 176, 38, 0.9),
+    inset 0 0 0 7.5px rgba(212, 175, 55, 0.35);
+    position: relative;
+}
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #f72b07 0%, #ffffff 38%, #F4E09C 52%, #B88B1E 75%, #051eff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Floating particles layer */
+    #particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      top: -80px;
+      will-change: transform, opacity;
+      animation-name: floatDown;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes floatDown {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      88% {
+        opacity: 0.88;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 80px), 112vh, 0) rotate(var(--spin, 320deg));
+        opacity: 0;
+      }
+    }
+
+    @keyframes wingFlap {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.32); }
+    }
+
+    .butterfly-wings {
+      transform-origin: center;
+      animation: wingFlap 0.42s ease-in-out infinite;
+    }
+
+    /* Cover curtain transition */
+    #opening-cover {
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+    #opening-cover.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Reveal animations on scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Music button pulse */
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+    }
+    .music-playing {
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    /* Subtle traditional Khmer lattice pattern for envelope edge */
+    .khmer-lace-border {
+      background-image: radial-gradient(circle at 12px 0, transparent 7px, rgba(212, 175, 55, 0.38) 7.5px, rgba(212, 175, 55, 0.38) 9px, transparent 9.5px);
+      background-size: 24px 14px;
+    }
+    body{
+        background-image: url(angkor-wat-3.jpg);
+    }
+  </style>
+  >
+</head>
+<body class="selection:bg-maroon selection:text-parchment">
+
+  <!-- Optional audio element hook (falls back smoothly to Web Audio API pentatonic synthesizer) -->
+   <audio id="plengkhmer" preload="auto" loop>
+  <source src="plengkhmer.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- Floating Flowers & Butterflies Layer -->
+<div id="particles-layer" aria-hidden="true"></div>
+
+<!-- Gentle Music Toggle Button (Only music play/pause control; NO edit controls) -->
+<button
+  id="music-toggle"
+  type="button"
+  aria-label="ចាក់/ផ្អាកភ្លេងខ្មែរ"
+  class="fixed bottom-5 right-5 z-40 hidden items-center gap-2.5 rounded-full border border-goldBright/80 bg-maroonDeep/95 px-4 py-2.5 text-parchment shadow-xl backdrop-blur-md transition hover:scale-105 hover:bg-maroon"
+>
+  <span id="music-icon" class="flex h-6 w-6 items-center justify-center rounded-full bg-goldBright/20 text-goldBright">
+    <!-- Play icon default -->
+    <svg id="icon-play" class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <!-- Pause icon -->
+    <svg id="icon-pause" class="hidden h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+      <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+    </svg>
+  </span>
+  <span id="music-label" class="font-battambang text-xs sm:text-sm tracking-wide">ភ្លេងខ្មែរ</span>
+</button>
+  
+  <!-- ===================================================================== -->
+  <!-- SCREEN 1: OPENING COVER (ផ្ទាំងដំបូង)                                   -->
+  <!-- ===================================================================== -->
+  <section
+    id="opening-cover"
+    class="fixed inset-0 z-10 flex items-center justify-center overflow-y-auto p-4 sm:p-8"
+    style="background-image:
+    linear-gradient(180deg, rgba(216, 125, 21, 0.9) 0%, rgb(255, 255, 255) 100%),
+    url('angkor-wat-05-720x1080.jpg');"
+  >
+    <!-- Ornate Lace Envelope Frame -->
+  <div
+    class="relative w-full max-w-2xl overflow-hidden rounded-3xl border-2 border-goldBright/90 bg-cover bg-center bg-no-repeat p-6 sm:p-10 text-center shadow-[0_28px_80px_rgba(0,0,0,0.55)]"
+    style="background-image: url('4.jpg');"
+  >
+    <!-- ស្រទាប់បាំងស្រាលពេញផ្ទាំងកាត ដើម្បីឱ្យអក្សរងាយអាន -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-maroonDeep/75 via-maroon/65 to-maroonDeep/85"></div>
+
+    <!-- ខ្លឹមសារខាងក្នុង -->
+    <div class="relative z-10">
+      <div class="mx-auto mb-3 flex justify-center">
+        <svg class="h-16 w-28 text-gold" viewBox="0 0 180 90" fill="none">
+          <path d="M90 12 C104 34, 110 58, 90 78 C70 58, 76 34, 90 12 Z" fill="#6E141C" stroke="#C59B27" stroke-width="2.5" />
+          <path d="M90 26 C122 32, 142 54, 134 76 C112 76, 98 62, 90 78 Z" fill="#D4AF37" fill-opacity="0.35" stroke="#C59B27" stroke-width="2" />
+          <path d="M90 26 C58 32, 38 54, 46 76 C68 76, 82 62, 90 78 Z" fill="#D4AF37" fill-opacity="0.35" stroke="#C59B27" stroke-width="2" />
+          <path d="M22 76 Q90 86 158 76" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="font-serifKh text-xs sm:text-sm tracking-widest text-white/90">
+        សិរីមង្គលអាពាហ៍ពិពាហ៍
+      </p>
+
+      <h1 class="mt-2 font-moul text-3xl sm:text-4xl leading-relaxed text-gold">
+        រក្សា <span class="text-goldBright">&amp;</span> ចន្ទ្រា
+      </h1>
+
+      <!-- Ornate Divider -->
+      <div class="mx-auto my-5 flex max-w-xs items-center gap-3">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-gold to-goldBright"></span>
+        <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" />
+        </svg>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent via-gold to-goldBright"></span>
+      </div>
+
+      <!-- Honored Guest Display -->
+      <div class="mx-auto max-w-md rounded-2xl border border-gold/45 bg-parchment/90 px-5 py-5 shadow-inner backdrop-blur-[1px]">
+        <p class="font-battambang text-xs sm:text-sm text-ink/75">
+          សូមគោរពអញ្ជើញ
+        </p>
+        <p id="guest-name-display" class="mt-1.5 font-moul text-xl sm:text-2xl text-maroon">
+          <!-- ឈ្មោះភ្ញៀវ -->
+        </p>
+        <p class="mt-2 font-battambang text-xs text-ink/70">
+          ចូលរួមជាកិត្តិយសក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ
+        </p>
+      </div>
+
+      <!-- Date & Location -->
+      <div class="mx-auto mt-5 max-w-md rounded-2xl border border-gold/45 bg-parchment/90 px-5 py-4 text-center shadow-sm backdrop-blur-[1px]">
+        <p class="font-serifKh text-xs sm:text-sm font-semibold text-maroonDeep">
+          ថ្ងៃព្រហស្បតិ៍ ទី១៤ ខែមករា ឆ្នាំ២០២៧ · ម៉ោង ០៤:០០ ល្ងាច
+        </p>
+        <p class="mt-1.5 font-hanuman text-xs sm:text-sm text-ink/85">
+          ទីតាំង៖ ភូមិបេង ឃុំដានរុន ស្រុកសូទ្រនិគម ខេត្តសៀមរាប (ចូលតាមក្លោងទ្វារវត្តលោមព្រលឹងប្រហែល១គីឡូម៉ែត្រ)
+        </p>
+      </div>
+     <!-- <div class="mx-auto mb-3 flex justify-center">
+        <svg class="h-16 w-28 text-gold" viewBox="0 0 180 90" fill="none">
+          <path d="M90 12 C104 34, 110 58, 90 78 C70 58, 76 34, 90 12 Z" fill="#6E141C" stroke="#C59B27" stroke-width="2.5" />
+          <path d="M90 26 C122 32, 142 54, 134 76 C112 76, 98 62, 90 78 Z" fill="#D4AF37" fill-opacity="0.35" stroke="#C59B27" stroke-width="2" />
+          <path d="M90 26 C58 32, 38 54, 46 76 C68 76, 82 62, 90 78 Z" fill="#D4AF37" fill-opacity="0.35" stroke="#C59B27" stroke-width="2" />
+          <path d="M22 76 Q90 86 158 76" stroke="#C59B27" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="font-serifKh text-xs sm:text-sm tracking-widest text-maroon/80">
+        សិរីមង្គលអាពាហ៍ពិពាហ៍
+      </p>
+
+      <h1 class="mt-2 font-moul text-2xl sm:text-4xl leading-relaxed text-maroon">
+        រក្សា <span class="text-goldBright">&amp;</span> ចន្ទ្រា
+      </h1> -->
+
+      <!-- Ornate Divider -->
+      <!-- <div class="mx-auto max-w-md rounded-2xl border border-gold/55 bg-gradient-to-b from-maroonDeep/80 to-maroon/80 px-5 py-5 text-parchment shadow-inner backdrop-blur-sm">
+  <p class="font-battambang text-xs sm:text-sm text-parchment/85">
+    សូមគោរពអញ្ជើញ
+  </p>
+  <p id="guest-name-display" class="mt-1.5 font-moul text-xl sm:text-2xl text-goldBright">
+    
+  </p>
+  <p class="mt-2 font-battambang text-xs text-parchment/80">
+    ចូលរួមជាកិត្តិយសក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ
+  </p>
+</div> -->
+      <!--<div class="mx-auto my-5 flex max-w-xs items-center gap-3">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-gold to-goldBright"></span>
+        <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" />
+        </svg>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent via-gold to-goldBright"></span>
+      </div> -->
+
+      <!-- Honored Guest Display -->
+      <!--<div class="mx-auto max-w-md rounded-2xl border border-gold/45 bg-white/75 px-5 py-5 shadow-inner">
+        <p class="font-battambang text-xs sm:text-sm text-ink/75">
+          សូមគោរពអញ្ជើញ
+        </p>
+        <p id="guest-name-display" class="mt-1.5 font-moul text-xl sm:text-2xl text-maroonDeep">
+          
+        </p>
+        <p class="mt-2 font-battambang text-xs text-ink/65">
+          ចូលរួមជាកិត្តិយសក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ
+        </p>
+      </div> -->
+
+      <!-- Open Invitation Button -->
+      <div class="mt-7">
+        <button
+          id="open-invitation-btn"
+          type="button"
+          class="group relative inline-flex items-center justify-center gap-3 rounded-full border-2 border-goldBright bg-gradient-to-r from-maroonDeep via-maroon to-maroonDeep px-8 py-3.5 font-moul text-sm sm:text-base text-parchment shadow-[0_12px_28px_rgba(110,20,28,0.42)] transition duration-300 hover:scale-105 hover:border-yellow-200 hover:shadow-[0_16px_34px_rgba(197,155,39,0.45)] active:scale-95"
+        >
+          <span>បើកមើលធៀប</span>
+          <svg class="h-5 w-5 text-goldBright transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: MAIN INVITATION SECTIONS (in exact requested order)         -->
+  <!-- ===================================================================== -->
+  <main id="invitation-main" class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 space-y-12 sm:space-y-16">
+
+    <!-- 1. ការអញ្ជើញចូលរួម -->
+    <section id="section-invitation" class="reveal-section royal-card rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-center">
+      <!-- Corner motifs -->
+      <svg class="pointer-events-none absolute left-3 top-3 h-12 w-12 text-gold/75" viewBox="0 0 100 100" fill="none">
+        <path d="M6 88 C6 32, 32 6, 88 6" stroke="currentColor" stroke-width="3" />
+        <path d="M16 68 C22 36, 42 22, 72 16" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
+      </svg>
+      <svg class="pointer-events-none absolute right-3 top-3 h-12 w-12 -scale-x-100 text-gold/75" viewBox="0 0 100 100" fill="none">
+        <path d="M6 88 C6 32, 32 6, 88 6" stroke="currentColor" stroke-width="3" />
+        <path d="M16 68 C22 36, 42 22, 72 16" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
+      </svg>
+
+      <p class="font-serifKh text-xs sm:text-sm tracking-[0.22em] text-white">
+        សិរីសួស្តី វិបុលសុខ មហាប្រសើរ
+      </p>
+      <h2 class="mt-2 font-moul text-2xl sm:text-3xl text-white">
+        មង្គលអាពាហ៍ពិពាហ៍
+      </h2>
+
+      <!-- Parents Grid -->
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 text-sm sm:text-base">
+        <div class="rounded-2xl border border-gold/30 bg-parchment/90 p-5">
+          <p class="font-serifKh text-xs text-gold font-battambang">មាតាបិតាកូនប្រុស</p>
+          <p class="mt-2 font-moul  text-goldBright">លោក សែម សូវ</p>
+          <p class="mt-1 font-moul  text-goldBright">អ្នកស្រី ឈង់ យ៉េន</p>
+        </div>
+        <div class="rounded-2xl border border-gold/30 bg-parchment/90 p-5">
+          <p class="font-serifKh text-xs text-goldBright font-battambang">មាតាបិតាកូនស្រី</p>
+          <p class="mt-2 font-moul  text-goldBright">លោក ប៊ុន ភ្លៀក</p>
+          <p class="mt-1 font-moul  text-goldBright">អ្នកស្រី ជុន ត្រប់</p>
+        </div>
+      </div>
+
+      <p class="mt-8 font-battambang text-sm sm:text-base leading-relaxed text-ink/85">
+        មានកិត្តិយសសូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា
+        និង <span id="inline-guest-name" class="font-bold text-moul">ភ្ញៀវកិត្តិយស</span>
+        ចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយសក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍របស់កូនប្រុស-កូនស្រីយើងខ្ញុំ៖
+      </p>
+
+      <!-- Bride & Groom -->
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">
+        <div class="text-center">
+          <span class="block font-serifKh text-xs text-gold">កូនប្រុសនាម</span>
+          <span class="mt-1 block font-moul text-xl sm:text-2xl text-maroonDeep">សូវ រក្សា</span>
+        </div>
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-maroon text-goldBright font-serifKh text-lg shadow">
+          &amp;
+        </div>
+        <div class="text-center">
+          <span class="block font-serifKh text-xs text-gold">កូនស្រីនាម</span>
+          <span class="mt-1 block font-moul text-xl sm:text-2xl text-maroonDeep">ភ្លៀក ចន្ទ្រា</span>
+        </div>
+      </div>
+
+      <p class="mt-8 font-battambang text-sm sm:text-base text-ink/80">
+        ដែលនឹងប្រព្រឹត្តទៅរយៈពេល ២ ថ្ងៃ (ថ្ងៃទី ១៣ និង ១៤ ខែមករា ឆ្នាំ២០២៧)នៅគេហដ្ឋានខាងស្រី ក្នុងភូមិបេង ឃុំដានរុន ស្រុកសូទ្រនិគម ខេត្តសៀមរាប
+        វត្តមានដ៏ឧត្តុង្គឧត្តមរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ធំធេង និងជាពរជ័យដល់គូស្វាមីភរិយាថ្មី។
+      </p>
+    </section>
+
+    <!-- 2. ម៉ោងរាប់ថយក្រោយ -->
+    <section id="section-countdown" class="reveal-section royal-card rounded-3xl px-6 py-9 sm:px-10 text-center">
+      <p class="font-serifKh text-xs uppercase tracking-[0.2em] text-white">រាប់ថយក្រោយថ្ងៃមង្គល</p>
+      <h2 class="mt-1.5 font-moul text-2xl sm:text-3xl text-white">ម៉ោងរាប់ថយក្រោយ</h2>
+
+      <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+        <div class="rounded-2xl border border-gold/45 bg-gradient-to-b from-maroonDeep to-maroon p-4 text-parchment shadow-md">
+          <div id="cd-days" class="font-moul text-3xl sm:text-4xl text-goldBright">00</div>
+          <div class="mt-1 font-battambang text-xs sm:text-sm text-parchment/90">ថ្ងៃ</div>
+        </div>
+        <div class="rounded-2xl border border-gold/45 bg-gradient-to-b from-maroonDeep to-maroon p-4 text-parchment shadow-md">
+          <div id="cd-hours" class="font-moul text-3xl sm:text-4xl text-goldBright">00</div>
+          <div class="mt-1 font-battambang text-xs sm:text-sm text-parchment/90">ម៉ោង</div>
+        </div>
+        <div class="rounded-2xl border border-gold/45 bg-gradient-to-b from-maroonDeep to-maroon p-4 text-parchment shadow-md">
+          <div id="cd-minutes" class="font-moul text-3xl sm:text-4xl text-goldBright">00</div>
+          <div class="mt-1 font-battambang text-xs sm:text-sm text-parchment/90">នាទី</div>
+        </div>
+        <div class="rounded-2xl border border-gold/45 bg-gradient-to-b from-maroonDeep to-maroon p-4 text-parchment shadow-md">
+          <div id="cd-seconds" class="font-moul text-3xl sm:text-4xl text-goldBright">00</div>
+          <div class="mt-1 font-battambang text-xs sm:text-sm text-parchment/90">វិនាទី</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. កម្មវិធីការ -->
+    <section id="section-schedule" class="reveal-section royal-card rounded-3xl px-6 py-10 sm:px-10">
+      <div class="text-center">
+        <p class="font-serifKh text-xs tracking-[0.2em] text-white">កាលវិភាគពិធី</p>
+        <h2 class="mt-1.5 font-moul text-2xl sm:text-3xl text-white">កម្មវិធីការ</h2>
+      </div>
+
+      <div class="mt-9 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- ថ្ងៃទី១ -->
+        <div class="rounded-2xl border border-gold/45 bg-white/80 p-6 shadow-sm">
+          <div class="mb-5 flex items-center gap-3 border-b border-gold/30 pb-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-maroon font-moul text-sm text-goldBright">១</span>
+            <h3 class="font-moul text-base sm:text-lg text-maroonDeep">ថ្ងៃទី១៖ ថ្ងៃចូលរោងជ័យ</h3>
+          </div>
+          <ul class="space-y-4 font-battambang text-sm sm:text-base text-ink/90">
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">រសៀល (ប្រមាណ ១៤:០០)៖</span>
+              ពិធីក្រុងពាលី និងចូលរោងជ័យ
+            </li>
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">ល្ងាច (ប្រមាណ ១៧:០០)៖</span>
+              ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត (សុំសេចក្តីសុខ និងសិរីសួស្តី)
+            </li>
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">យប់ (ប្រមាណ ១៨:០០)៖</span>
+              ទទួលភ្ញៀវពិសាអាហារពេលល្ងាច
+            </li>
+          </ul>
+        </div>
+
+        <!-- ថ្ងៃទី២ -->
+        <div class="rounded-2xl border border-gold/45 bg-white/80 p-6 shadow-sm">
+          <div class="mb-5 flex items-center gap-3 border-b border-gold/30 pb-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-maroon font-moul text-sm text-goldBright">២</span>
+            <h3 class="font-moul text-base sm:text-lg text-maroonDeep">ថ្ងៃទី២៖ ថ្ងៃពិធីមង្គលការ</h3>
+          </div>
+          <ul class="space-y-4 font-battambang text-sm sm:text-base text-ink/90">
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">ព្រឹកព្រលឹម (ប្រមាណ ០៦:០០)៖</span>
+              ពិធីហែជំនូន (កំណត់) ចូលរោង
+            </li>
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">ព្រឹក (ប្រមាណ ០៧:៣០)៖</span>
+              ពិធីរាប់បាត្រ/សែនព្រេនមេបា និងពិសាស្លា
+            </li>
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">ជិតថ្ងៃត្រង់ (ប្រមាណ ០៩:៣០)៖</span>
+              ពិធីកាត់សក់បង្កក់សិរី សំពះផ្ទឹម ចងដៃ និងបង្វិលពពិល
+            </li>
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">ថ្ងៃត្រង់ (ប្រមាណ ១១:០០)៖</span>
+              ពិសាអាហារថ្ងៃត្រង់ជូនភ្ញៀវកិត្តិយស
+            </li>
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">ល្ងាច (ប្រមាណ ១៦:០០)៖</span>
+              ទទួលភ្ញៀវពិសាភោជនាហារពេលល្ងាច
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. រូបភាពអនុស្សាវរីយ៍ (Exactly 6 photo cards) -->
+    <section id="section-gallery" class="reveal-section royal-card rounded-3xl px-6 py-10 sm:px-10">
+      <div class="text-center">
+        <p class="font-serifKh text-xs tracking-[0.2em] text-white">កម្រងរូបភាពមុនអាពាហ៍ពិពាហ៍</p>
+        <h2 class="mt-1.5 font-moul text-2xl sm:text-3xl text-white">រូបភាពអនុស្សាវរីយ៍</h2>
+      </div>
+
+      <div id="gallery-grid" class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated cleanly via JS with 6 romantic cards + SVG/placeholder fallback -->
+      </div>
+    </section>
+
+    <!-- 5. ទីតាំងកម្មវិធី -->
+   <section id="section-location" class="reveal-section royal-card rounded-3xl px-6 py-10 sm:px-10">
+  <div class="text-center">
+    <p class="font-serifKh text-xs tracking-[0.2em] text-white">ផែនទី និងអាសយដ្ឋាន</p>
+    <h2 class="mt-1.5 font-moul text-2xl sm:text-3xl text-white">ទីតាំងកម្មវិធី</h2>
+    <p class="mt-2 font-battambang text-sm sm:text-base text-ink/80">
+      ភូមិបេង ឃុំដានរុន ស្រុកសូទ្រនិគម ខេត្តសៀមរាប (ចូលតាមក្លោងទ្វារវត្តលោមព្រលឹងប្រហែល១គីឡូម៉ែត្រ)
+    </p>
+  </div>
+
+  <div class="mt-7 overflow-hidden rounded-2xl border border-gold/50 bg-parchmentDark shadow-inner">
+    <div class="relative h-64 sm:h-80 w-full">
+      <iframe
+        title="ផែនទីទីតាំងកម្មវិធីភូមិបេង"
+        src="https://www.google.com/maps?q=13.249417,104.094861&hl=km&z=15&output=embed"
+        class="h-full w-full border-0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+
+      <div class="pointer-events-none absolute bottom-3 left-3 rounded-xl border border-gold/50 bg-parchment/95 px-3.5 py-2 text-xs font-battambang text-maroonDeep shadow">
+        កូអរដោនេ៖ 13°14'57.9"N 104°05'41.5"E
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+    <a
+      href="https://maps.app.goo.gl/rRfdZCvPgDoX787bA"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 rounded-full bg-maroon px-6 py-3 font-battambang text-sm sm:text-base font-bold text-parchment shadow-md transition hover:bg-maroonDeep"
+    >
+      <svg class="h-5 w-5 text-goldBright" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+      </svg>
+      <span>បើកផែនទី Google Maps</span>
+    </a>
+  </div>
+</section>
+                                                                                    
+    <!-- 6. ចំណងដៃ (Bank QR Code Gift Cards) -->
+    <section id="section-gift" class="reveal-section royal-card rounded-3xl px-6 py-10 sm:px-10 text-center">
+      <p class="font-serifKh text-xs tracking-[0.2em] text-white">ពរជ័យ និងចំណងដៃ</p>
+      <h2 class="mt-1.5 font-moul text-2xl sm:text-3xl text-white">ចំណងដៃ</h2>
+      <p class="mx-auto mt-2 max-w-xl font-battambang text-sm sm:text-base text-ink/80">
+        ប្រសិនបើលោកអ្នកមិនអាចអញ្ជើញចូលរួមផ្ទាល់ ឬមានបំណងជូនចំណងដៃតាមរយៈធនាគារ សូមស្កេន QR Code ខាងក្រោម៖
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <!-- ABA Bank Card -->
+        <div class="rounded-2xl border border-gold/50 bg-white p-6 shadow-sm">
+          <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+            <span class="font-moul text-base text-maroon">ABA Bank</span>
+            <span class="rounded-full bg-parchment px-3 py-0.5 font-battambang text-xs text-ink/75">USD / KHR</span>
+          </div>
+          <div id="qr-aba" class="mx-auto my-5 flex h-44 w-44 items-center justify-center rounded-xl border border-gold/30 bg-parchment/50 p-2"></div>
+          <p class="font-battambang text-sm font-bold text-ink">ឈ្មោះគណនី៖ CHANTREA PHLEAK</p>
+          <p class="mt-1 font-mono text-sm text-maroon" id="acc-aba">011 348 023</p>
+          <button
+            type="button"
+            data-copy="011 348 023"
+            class="copy-acc-btn mt-4 inline-flex items-center gap-2 rounded-full border border-gold bg-parchment px-4 py-2 font-battambang text-xs sm:text-sm font-bold text-maroon transition hover:bg-maroon hover:text-parchment"
+          >
+            <span>ចម្លងលេខគណនី</span>
+          </button>
+        </div>
+
+        <!-- ACLEDA Bank Card -->
+        <div class="rounded-2xl border border-gold/50 bg-white p-6 shadow-sm">
+          <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+            <span class="font-moul text-base text-maroon">ACLEDA Bank</span>
+            <span class="rounded-full bg-parchment px-3 py-0.5 font-battambang text-xs text-ink/75">KHQR</span>
+          </div>
+          <div id="qr-acleda" class="mx-auto my-5 flex h-44 w-44 items-center justify-center rounded-xl border border-gold/30 bg-parchment/50 p-2"></div>
+          <p class="font-battambang text-sm font-bold text-ink">ឈ្មោះគណនី៖ REAKSA SOV</p>
+          <p class="mt-1 font-mono text-sm text-maroon" id="acc-acleda">096 665 6541</p>
+          <button
+            type="button"
+            data-copy="096 665 6541"
+            class="copy-acc-btn mt-4 inline-flex items-center gap-2 rounded-full border border-gold bg-parchment px-4 py-2 font-battambang text-xs sm:text-sm font-bold text-maroon transition hover:bg-maroon hover:text-parchment"
+          >
+            <span>ចម្លងលេខគណនី</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="copy-feedback" class="mt-4 min-h-[1.5rem] font-battambang text-sm font-bold text-maroon"></p>
+    </section>
+
+    <!-- 7. ការចូលរួម និងជូនពរកូនប្រុសស្រី -->
+    <section id="section-rsvp" class="reveal-section royal-card rounded-3xl px-6 py-10 sm:px-10">
+      <div class="text-center">
+        <p class="font-serifKh text-xs tracking-[0.2em] text-white">បញ្ជាក់វត្តមាន និងពរជ័យ</p>
+        <h2 class="mt-1.5 font-moul text-2xl sm:text-3xl text-white">ការចូលរួម និងជូនពរកូនប្រុសស្រី</h2>
+      </div>
+
+      <form id="rsvp-form" class="mt-8 space-y-5">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="rsvp-name" class="block font-battambang text-sm font-bold text-maroonDeep">ឈ្មោះភ្ញៀវកិត្តិយស</label>
+            <input
+              id="rsvp-name"
+              type="text"
+              required
+              placeholder="បញ្ចូលឈ្មោះរបស់លោកអ្នក"
+              class="mt-1.5 w-full rounded-xl border border-gold/50 bg-white px-4 py-2.5 font-battambang text-sm text-ink focus:border-maroon focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="rsvp-attendance" class="block font-battambang text-sm font-bold text-maroonDeep">ការចូលរួម</label>
+            <select
+              id="rsvp-attendance"
+              class="mt-1.5 w-full rounded-xl border border-gold/50 bg-white px-4 py-2.5 font-battambang text-sm text-ink focus:border-maroon focus:outline-none"
+            >
+              <option value="ចូលរួមទាំង ២ ថ្ងៃ">ចូលរួមទាំង ២ ថ្ងៃ</option>
+              <option value="ចូលរួមថ្ងៃទី១ (ចូលរោងជ័យ)">ចូលរួមថ្ងៃទី១ (ចូលរោងជ័យ)</option>
+              <option value="ចូលរួមថ្ងៃទី២ (ពិធីមង្គលការ)">ចូលរួមថ្ងៃទី២ (ពិធីមង្គលការ)</option>
+              <option value="ផ្ញើពរជ័យ (មិនអាចចូលរួមផ្ទាល់)">ផ្ញើពរជ័យ (មិនអាចចូលរួមផ្ទាល់)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="rsvp-wish" class="block font-battambang text-sm font-bold text-maroonDeep">សារជូនពរកូនប្រុសស្រី</label>
+          <textarea
+            id="rsvp-wish"
+            rows="3"
+            required
+            placeholder="សូមជូនពរគូស្វាមីភរិយាថ្មី..."
+            class="mt-1.5 w-full rounded-xl border border-gold/50 bg-white px-4 py-2.5 font-battambang text-sm text-ink focus:border-maroon focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="text-center">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-maroonDeep to-maroon px-8 py-3 font-moul text-sm text-parchment shadow-md transition hover:scale-105 active:scale-95"
+          >
+            ផ្ញើការបញ្ជាក់ និងពរជ័យ
+          </button>
+        </div>
+      </form>
+
+      <p id="rsvp-status" class="mt-4 text-center font-battambang text-sm font-bold text-maroon"></p>
+
+      <!-- Blessings List -->
+      <div class="mt-8 border-t border-gold/30 pt-6">
+        <h3 class="font-moul text-base text-maroonDeep">ពរជ័យពីភ្ញៀវកិត្តិយស</h3>
+        <div id="blessings-list" class="mt-4 space-y-3">
+          <div class="rounded-2xl border border-gold/30 bg-white/80 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-battambang text-sm font-bold text-maroon">លោក ភ្លន់ វណ្ណដា</span>
+              <span class="rounded-full bg-parchment px-3 py-0.5 font-battambang text-xs text-ink/75">ចូលរួមទាំង ២ ថ្ងៃ</span>
+            </div>
+            <p class="mt-1.5 font-battambang text-sm text-ink/85">
+              សូមជូនពរ រក្សា និង ចន្ទ្រា ស្រឡាញ់គ្នាជារៀងរហូត ប្រកបដោយសុភមង្គល និងកិត្តិយស។
+            </p>
+          </div>
+          <div class="rounded-2xl border border-gold/30 bg-white/80 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-battambang text-sm font-bold text-maroon">កញ្ញា មករា ទេវី</span>
+              <span class="rounded-full bg-parchment px-3 py-0.5 font-battambang text-xs text-ink/75">ចូលរួមថ្ងៃទី២ (ពិធីមង្គលការ)</span>
+            </div>
+            <p class="mt-1.5 font-battambang text-sm text-ink/85">
+              សូមអបអរសាទរថ្ងៃមង្គលការដ៏វិសេសវិសាល ជូនពរជោគជ័យគ្រប់ភារកិច្ច។
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. សេចក្ដីថ្លែងអំណរគុណ -->
+    <section id="section-thanks" class="reveal-section royal-card rounded-3xl px-6 py-12 sm:px-12 text-center">
+      <div class="mx-auto mb-4 flex justify-center">
+        <svg class="h-12 w-20 text-gold" viewBox="0 0 180 90" fill="none">
+          <path d="M90 12 C104 34, 110 58, 90 78 C70 58, 76 34, 90 12 Z" fill="#6E141C" stroke="#C59B27" stroke-width="2.5" />
+          <path d="M90 26 C122 32, 142 54, 134 76 C112 76, 98 62, 90 78 Z" fill="#D4AF37" fill-opacity="0.35" stroke="#C59B27" stroke-width="2" />
+          <path d="M90 26 C58 32, 38 54, 46 76 C68 76, 82 62, 90 78 Z" fill="#D4AF37" fill-opacity="0.35" stroke="#C59B27" stroke-width="2" />
+        </svg>
+      </div>
+      <h2 class="font-moul text-2xl sm:text-3xl text-white">សេចក្ដីថ្លែងអំណរគុណ</h2>
+      <p class="mx-auto mt-4 max-w-2xl font-battambang text-sm sm:text-base leading-relaxed text-ink/85">
+        ក្រុមគ្រួសារនៃយើងខ្ញុំទាំងសងខាង សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះការចំណាយពេលវេលាដ៏មានតម្លៃ
+        និងពរជ័យដ៏ប្រពៃរបស់ភ្ញៀវកិត្តិយសទាំងអស់។ សូមពុទ្ធពរទាំងបួនប្រការ គឺ អាយុ វណ្ណៈ សុខៈ ពលៈ
+        កើតមានដល់លោកអ្នកជានិច្ចនិរន្តរ៍។
+      </p>
+      <p class="mt-6 font-moul text-base text-maroonDeep">
+        រក្សា &amp; ចន្ទ្រា
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="មើលរូបភាពធំ"
+  >
+    <div class="relative max-w-2xl w-full rounded-3xl border-2 border-goldBright bg-parchment p-4 sm:p-6 shadow-2xl">
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="បិទរូបភាព"
+        class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-maroon text-parchment shadow hover:bg-maroonDeep"
+      >
+        ✕
+      </button>
+      <div id="lightbox-content" class="overflow-hidden rounded-2xl"></div>
+      <p id="lightbox-caption" class="mt-3 text-center font-moul text-sm sm:text-base text-maroon"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------------------------------------------------------
+      // 1. Honored Guest Name from URL Query (?guest=...)
+      // -------------------------------------------------------------------
+      const params = new URLSearchParams(window.location.search);
+      const rawGuest = (params.get('guest') || '').trim();
+      const guestName = rawGuest ? rawGuest : 'លោក សួន កំសត់';
+
+      const guestDisplay = document.getElementById('guest-name-display');
+      const inlineGuest = document.getElementById('inline-guest-name');
+      const rsvpNameInput = document.getElementById('rsvp-name');
+
+      if (guestDisplay) guestDisplay.textContent = guestName;
+      if (inlineGuest) inlineGuest.textContent = guestName;
+      if (rsvpNameInput && rawGuest) rsvpNameInput.value = rawGuest;
+
+      // -------------------------------------------------------------------
+      // 2. Web Audio API Khmer-Inspired Pentatonic Music Synthesizer
+      // -------------------------------------------------------------------
+      class KhmerMusicPlayer {
+        constructor(audioEl) {
+          this.audioEl = audioEl;
+          this.ctx = null;
+          this.isPlaying = false;
+          this.timerId = null;
+          this.step = 0;
+          // Traditional Khmer pentatonic frequencies (Hz)
+          this.notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        playPluck(freq) {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + 1.2);
+        }
+
+        start() {
+          if (this.isPlaying) return;
+          this.ensureContext();
+          this.isPlaying = true;
+          updateMusicUI(true);
+
+          if (this.audioEl && this.audioEl.src) {
+            this.audioEl.play().catch(() => {});
+          }
+
+          const tick = () => {
+            if (!this.isPlaying) return;
+            const freq = this.notes[this.step % this.notes.length];
+            this.playPluck(freq);
+            this.step += 1;
+            this.timerId = window.setTimeout(tick, 540);
+          };
+          tick();
+        }
+
+        stop() {
+          this.isPlaying = false;
+          updateMusicUI(false);
+          if (this.timerId) {
+            clearTimeout(this.timerId);
+            this.timerId = null;
+          }
+          if (this.audioEl && !this.audioEl.paused) {
+            this.audioEl.pause();
+          }
+        }
+
+        toggle() {
+          if (this.isPlaying) {
+            this.stop();
+          } else {
+            this.start();
+          }
+        }
+      }
+      const audio = document.getElementById('plengkhmer');
+const openingCover = document.getElementById('opening-cover');
+const openBtn = document.getElementById('open-invitation-btn'); // ប្តូរទៅ id ប៊ូតុងបើកធៀបរបស់អ្នក
+const musicToggle = document.getElementById('music-toggle');
+const iconPlay = document.getElementById('icon-play');
+const iconPause = document.getElementById('icon-pause');
+const musicLabel = document.getElementById('music-label');
+
+function syncMusicUI(isPlaying) {
+  iconPlay.classList.toggle('hidden', isPlaying);
+  iconPause.classList.toggle('hidden', !isPlaying);
+  musicLabel.textContent = isPlaying ? 'កំពុងចាក់' : 'ភ្លេងខ្មែរ';
+}
+
+async function playKhmerMusic() {
+  try {
+    audio.volume = 0.7;
+    await audio.play();
+    syncMusicUI(true);
+  } catch (err) {
+    console.warn('Audio playback blocked or failed:', err);
+    syncMusicUI(false);
+  }
+}
+
+// ចុចប៊ូតុងបើកផ្ទាំងដំបូង -> លាក់គម្រប + បង្ហាញប៊ូតុងភ្លេង + ចាក់ភ្លេង
+openBtn?.addEventListener('click', async () => {
+  openingCover?.classList.add('hidden');
+  musicToggle.classList.remove('hidden');
+  musicToggle.classList.add('flex');
+  await playKhmerMusic();
+});
+
+// ចាក់/ផ្អាក ពីប៊ូតុងអណ្តែតខាងក្រោម
+musicToggle?.addEventListener('click', async () => {
+  if (audio.paused) {
+    await playKhmerMusic();
+  } else {
+    audio.pause();
+    syncMusicUI(false);
+  }
+});
+      // -------------------------------------------------------------------
+      // 3. Cover Reveal Button («បើកមើលធៀប»)
+      // -------------------------------------------------------------------
+      const coverEl = document.getElementById('opening-cover');
+
+      openBtn.addEventListener('click', () => {
+        coverEl.classList.add('opened');
+        musicBtn.classList.remove('hidden');
+        musicBtn.classList.add('flex');
+        musicPlayer.start();
+        observeSections();
+      });
+
+      // -------------------------------------------------------------------
+      // 4. Floating Flowers & Butterflies Particles
+      // -------------------------------------------------------------------
+      const particlesLayer = document.getElementById('particles-layer');
+
+      function createFlowerSVG(color) {
+        return `
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+            <ellipse cx="20" cy="10" rx="6" ry="9" fill="${color}" fill-opacity="0.85"/>
+            <ellipse cx="30" cy="20" rx="9" ry="6" fill="${color}" fill-opacity="0.85"/>
+            <ellipse cx="20" cy="30" rx="6" ry="9" fill="${color}" fill-opacity="0.85"/>
+            <ellipse cx="10" cy="20" rx="9" ry="6" fill="${color}" fill-opacity="0.85"/>
+            <circle cx="20" cy="20" r="5" fill="#D4AF37"/>
+          </svg>
+        `;
+      }
+
+      function createButterflySVG(wingColor) {
+        return `
+          <svg class="butterfly-wings" width="32" height="28" viewBox="0 0 64 56" fill="none">
+            <path d="M32 28 C20 8, 4 12, 8 28 C10 36, 22 34, 32 28 Z" fill="${wingColor}" fill-opacity="0.88"/>
+            <path d="M32 28 C44 8, 60 12, 56 28 C54 36, 42 34, 32 28 Z" fill="${wingColor}" fill-opacity="0.88"/>
+            <path d="M32 28 C20 34, 12 46, 22 50 C28 52, 31 40, 32 28 Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <path d="M32 28 C44 34, 52 46, 42 50 C36 52, 33 40, 32 28 Z" fill="#D4AF37" fill-opacity="0.85"/>
+            <line x1="32" y1="14" x2="32" y2="44" stroke="#490B11" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      const particleColors = ['#F3C6CF', '#F8E2A6', '#E8B4BC', '#D4AF37'];
+      const totalParticles = window.innerWidth < 640 ? 14 : 24;
+
+      for (let i = 0; i < totalParticles; i += 1) {
+        const el = document.createElement('div');
+        el.className = 'floating-item';
+        const isButterfly = i % 5 === 0;
+        const color = particleColors[i % particleColors.length];
+        el.innerHTML = isButterfly ? createButterflySVG('#9E2A36') : createFlowerSVG(color);
+
+        const leftPercent = (i * 100 / totalParticles) + (Math.random() * 6 - 3);
+        const duration = 11 + Math.random() * 11;
+        const delay = -(Math.random() * 18);
+        const driftX = (Math.random() * 180 - 90).toFixed(0) + 'px';
+        const spin = (Math.random() * 480 - 240).toFixed(0) + 'deg';
+        const scale = (0.75 + Math.random() * 0.55).toFixed(2);
+
+        el.style.left = `${Math.max(2, Math.min(96, leftPercent))}%`;
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `${delay}s`;
+        el.style.setProperty('--drift-x', driftX);
+        el.style.setProperty('--spin', spin);
+        el.style.transform = `scale(${scale})`;
+
+        particlesLayer.appendChild(el);
+      }
+
+      // -------------------------------------------------------------------
+      // 5. Live Countdown Timer (ថ្ងៃ, ម៉ោង, នាទី, វិនាទី)
+      // -------------------------------------------------------------------
+      const targetDate = new Date('2027-01-13T08:00:00+07:00');
+
+// ជម្រើសទី២៖ បើចង់រក្សា 45 ថ្ងៃពីពេលបើក ប្រើកូដខាងក្រោមជំនួស
+// const targetDate = new Date(Date.now() + 45 * 24 * 60 * 60 * 1000);
+
+const khmerMap = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+const toKhmerDigits = (num) =>
+  String(Math.max(0, num))
+    .padStart(2, '0')
+    .replace(/\d/g, (d) => khmerMap[Number(d)]);
+
+function updateCountdown() {
+  const diff = Math.max(0, targetDate.getTime() - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  const elDays = document.getElementById('cd-days');
+  const elHours = document.getElementById('cd-hours');
+  const elMinutes = document.getElementById('cd-minutes');
+  const elSeconds = document.getElementById('cd-seconds');
+
+  if (elDays) elDays.textContent = toKhmerDigits(days);
+  if (elHours) elHours.textContent = toKhmerDigits(hours);
+  if (elMinutes) elMinutes.textContent = toKhmerDigits(minutes);
+  if (elSeconds) elSeconds.textContent = toKhmerDigits(seconds);
+}
+
+updateCountdown();
+const timer = setInterval(updateCountdown, 1000);
+
+      // -------------------------------------------------------------------
+      // 6. Gallery (Exactly 6 romantic cards + Lightbox)
+      // -------------------------------------------------------------------
+      const memories = [
+  { title: 'អនុស្សាវរីយ៍ទី១ — សួនផ្កាឈូករ័ត្ន', hue1: '#6E1A1A', hue2: '#2E1A14', image: 'angkor-wat-3.jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី២ — ប្រាសាទបុរាណ', hue1: '#490B11', hue2: '#D4AF37', image: 'images.jfif' },
+  { title: 'អនុស្សាវរីយ៍ទី៣ — សម្លៀកបំពាក់ប្រពៃណី', hue1: '#7D1D27', hue2: '#E5C158', image: '1.png' },
+  { title: 'អនុស្សាវរីយ៍ទី៤ — មាត់ទន្លេពេលល្ងាច', hue1: '#5C1219', hue2: '#C59B27', image: 'test/images-4.jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី៥ — ស្នាមញញឹមដ៏ផ្អែមល្ហែម', hue1: '#6E141C', hue2: '#F0D78C', image: 'test/images-5.jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី៦ — ពាក្យសន្យានិរន្តរ៍', hue1: '#490B11', hue2: '#C59B27', image: 'test/images-6.jpg' }
+];
+
+const galleryGrid = document.getElementById('gallery-grid');
+const lightboxModal = document.getElementById('lightbox-modal');
+const lightboxContent = document.getElementById('lightbox-content');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+
+function buildMemoryArt(item, index) {
+  const hue1 = item.hue1 || '#6E1A1A';
+  const hue2 = item.hue2 || '#2E1A14';
+  const altText = item.title || `រូបភាពទី ${index + 1}`;
+
+  if (item.image) {
+    return `
+      <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl" style="background: linear-gradient(135deg, ${hue1} 0%, ${hue2} 100%);">
+        <img
+          src="${item.image}"
+          alt="${altText}"
+          loading="lazy"
+          class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden flex h-full w-full items-center justify-center px-2 text-center font-battambang text-xs text-parchment/90">
+          រករូបមិនឃើញ
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-xl" style="background: linear-gradient(135deg, ${hue1} 0%, ${hue2} 100%);">
+      <span class="font-battambang text-xs text-parchment/90">${altText}</span>
+    </div>
+  `;
+}
+      
+
+function buildMemoryArt(item, index) {
+  const hue1 = item.hue1 || '#6E1A1A';
+
+  if (item.image) {
+    return `
+      <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl" style="background: linear-gradient(135deg, ${hue1} 0%, #2E1A14 100%);">
+        <img
+          src="${item.image}"
+          alt="${item.title || `រូបភាពទី ${index + 1}`}"
+          loading="lazy"
+          class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden flex h-full w-full items-center justify-center text-xs text-parchment/80">
+          រករូបមិនឃើញ
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-xl" style="background: linear-gradient(135deg, ${hue1} 0%, #2E1A14 100%);">
+      <svg class="h-24 w-24 text-goldBright/85" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+        <path d="M60 24 C74 44, 74 76, 60 96 C46 76, 46 44, 60 24 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2" />
+        <circle cx="46" cy="56" r="11" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="74" cy="56" r="11" stroke="currentColor" stroke-width="2.5" />
+      </svg>
+      <span class="mt-2 font-battambang text-xs tracking-wider text-parchment/90">រូបភាពទី ${index + 1}</span>
+    </div>
+  `;
+}
+
+memories.forEach((item, idx) => {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'group overflow-hidden rounded-2xl border border-gold/45 bg-white p-2.5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg';
+  card.innerHTML = `
+    ${buildMemoryArt(item, idx)}
+    <p class="mt-2.5 px-1 font-battambang text-xs sm:text-sm font-bold text-maroon group-hover:text-maroonDeep">${item.title}</p>
+  `;
+  card.addEventListener('click', () => {
+    lightboxContent.innerHTML = item.image
+      ? `<img src="${item.image}" alt="${item.title}" class="max-h-[80vh] w-auto max-w-full rounded-xl object-contain" />`
+      : buildMemoryArt(item, idx);
+    lightboxCaption.textContent = item.title;
+    lightboxModal.classList.remove('hidden');
+    lightboxModal.classList.add('flex');
+  });
+  galleryGrid.appendChild(card);
+});
+
+function closeLightbox() {
+  lightboxModal.classList.add('hidden');
+  lightboxModal.classList.remove('flex');
+}
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxModal.addEventListener('click', (e) => {
+  if (e.target === lightboxModal) closeLightbox();
+});
+
+      // -------------------------------------------------------------------
+      // 7. Bank QR Code SVG Generator (ABA & ACLEDA)
+      // -------------------------------------------------------------------
+      const QR_IMAGES = {
+  'qr-aba': 'Phleak channtrea.jpg',       // 👈 ដាក់ path រូប QR ABA ពិត
+  'qr-acleda': 'Reaksa sov.jpg'  // 👈 ដាក់ path រូប QR ACLEDA ពិត
+};
+
+function renderQRCodeSVG(containerId, seedText, imageUrl = '') {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const src = imageUrl || QR_IMAGES[containerId];
+  if (src) {
+    container.innerHTML = `
+      <img
+        src="${src}"
+        alt="QR Code ${seedText}"
+        class="h-full w-full rounded-lg object-contain"
+        onerror="this.remove(); renderFallbackSVG();"
+      />
+    `;
+    const renderFallbackSVG = () => {
+      drawHashQR(container, seedText);
+    };
+    return;
+  }
+
+  drawHashQR(container, seedText);
+}
+
+function drawHashQR(container, seedText) {
+  const size = 15;
+  let hash = 2166136261;
+  for (let i = 0; i < seedText.length; i += 1) {
+    hash ^= seedText.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  let rects = '';
+  const cell = 10;
+  for (let r = 0; r < size; r += 1) {
+    for (let c = 0; c < size; c += 1) {
+      const isFinder =
+        (r < 3 && c < 3) ||
+        (r < 3 && c >= size - 3) ||
+        (r >= size - 3 && c < 3);
+      const bit = ((hash >>> ((r * size + c) % 28)) ^ (r * 7 + c * 13)) & 1;
+      if (isFinder || bit === 1) {
+        rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell - 1}" height="${cell - 1}" rx="1.5" fill="#2E1A14"/>`;
+      }
+    }
+  }
+  container.innerHTML = `
+    <svg viewBox="0 0 ${size * cell} ${size * cell}" class="h-full w-full" role="img" aria-label="QR Code ${seedText}">
+      ${rects}
+    </svg>
+  `;
+}
+
+renderQRCodeSVG('qr-aba', 'ABA-011348023-CHANTREA-PHLEAK', 'Phleak channtrea.jpg');
+renderQRCodeSVG('qr-acleda', 'ACLEDA-0966656541-REAKSA-SOV', 'Reaksa sov.jpg');
+      // Copy account number with fallback
+      const copyFeedback = document.getElementById('copy-feedback');
+      document.querySelectorAll('.copy-acc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy') || '';
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'absolute';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            document.execCommand('copy');
+            copyFeedback.textContent = `បានចម្លងលេខគណនី៖ ${text}`;
+          } catch (err) {
+            copyFeedback.textContent = `លេខគណនី៖ ${text}`;
+          }
+          document.body.removeChild(temp);
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 8. RSVP & Blessings List
+      // -------------------------------------------------------------------
+      const rsvpForm = document.getElementById('rsvp-form');
+      const rsvpStatus = document.getElementById('rsvp-status');
+      const blessingsList = document.getElementById('blessings-list');
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('rsvp-name').value.trim();
+        const attVal = document.getElementById('rsvp-attendance').value;
+        const wishVal = document.getElementById('rsvp-wish').value.trim();
+        if (!nameVal || !wishVal) return;
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-gold/45 bg-parchment/80 p-4';
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'font-battambang text-sm font-bold text-maroon';
+        nameSpan.textContent = nameVal;
+
+        const badge = document.createElement('span');
+        badge.className = 'rounded-full bg-white px-3 py-0.5 font-battambang text-xs text-ink/80 border border-gold/30';
+        badge.textContent = attVal;
+
+        const wishP = document.createElement('p');
+        wishP.className = 'mt-1.5 font-battambang text-sm text-ink/90';
+        wishP.textContent = wishVal;
+
+        header.appendChild(nameSpan);
+        header.appendChild(badge);
+        card.appendChild(header);
+        card.appendChild(wishP);
+
+        blessingsList.prepend(card);
+        rsvpStatus.textContent = 'សូមអរគុណ! ការបញ្ជាក់ និងពរជ័យរបស់លោកអ្នកត្រូវបានកត់ត្រា។';
+        document.getElementById('rsvp-wish').value = '';
+      });
+
+      // -------------------------------------------------------------------
+      // 9. Scroll Reveal Observer
+      // -------------------------------------------------------------------
+      function observeSections() {
+        const sections = document.querySelectorAll('.reveal-section');
+        if (!('IntersectionObserver' in window)) {
+          sections.forEach((s) => s.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        sections.forEach((s) => observer.observe(s));
+      }
+      observeSections();
+    })();
+  </script>
+</head>
+<body>
+    
+</body>
+</html>
