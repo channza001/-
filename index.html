@@ -301,118 +301,127 @@
           </svg>
         </button>
       </div>
+  <div>
+    <!-- កន្លែងបង្ហាញឈ្មោះភ្ញៀវលើធៀបការ -->
+    <p class="font-battambang text-lg font-bold text-maroonDeep">
+      គោរពអញ្ជើញ៖ <span id="guest-name-display">ភ្ញៀវកិត្តិយស</span>
+    </p>
 
-      <!-- ផ្ទាំងបង្កើត Link ឈ្មោះ (លាក់ស្វ័យប្រវត្តិពេលភ្ញៀវបើកតាម ?to= ) -->
-      <div
-        id="guest-link-creator"
-        class="mx-auto mt-6 hidden max-w-md rounded-2xl border border-gold/50 bg-parchment/95 p-4 text-left shadow-inner"
-      >
-        <label for="guest-name-input" class="block font-battambang text-xs font-bold text-maroonDeep">
-          បង្កើត Link ផ្ទាល់ខ្លួនសម្រាប់ផ្ញើទៅភ្ញៀវ (មិនបង្ហាញទៅភ្ញៀវទេ)៖
-        </label>
-        <div class="mt-2 flex gap-2">
-          <input
-            id="guest-name-input"
-            type="text"
-            placeholder="ឧ. លោក វណ្ណា និងភរិយា"
-            class="flex-1 rounded-xl border border-gold/50 bg-white px-3 py-2 font-battambang text-sm text-ink outline-none focus:border-maroon"
-          />
-          <button
-            id="copy-guest-link-btn"
-            type="button"
-            class="rounded-xl bg-maroon px-4 py-2 font-battambang text-xs font-bold text-parchment transition hover:bg-maroonDeep"
-          >
-            ចម្លង Link
-          </button>
-        </div>
-        <p id="guest-link-preview" class="mt-2 break-all font-mono text-[11px] text-ink/70"></p>
+    <!-- ផ្ទាំងបង្កើត Link ឈ្មោះ (លាក់ស្វ័យប្រវត្តិពេលភ្ញៀវបើកតាម ?to= ) -->
+    <div
+      id="guest-link-creator"
+      class="mx-auto mt-6 hidden max-w-md rounded-2xl border border-gold/50 bg-parchment/95 p-4 text-left shadow-inner"
+    >
+      <label for="guest-name-input" class="block font-battambang text-xs font-bold text-maroonDeep">
+        បង្កើត Link ផ្ទាល់ខ្លួនសម្រាប់ផ្ញើទៅភ្ញៀវ (មិនបង្ហាញទៅភ្ញៀវទេ)៖
+      </label>
+      <div class="mt-2 flex gap-2">
+        <input
+          id="guest-name-input"
+          type="text"
+          placeholder="ឧ. លោក វណ្ណា និងភរិយា"
+          class="flex-1 rounded-xl border border-gold/50 bg-white px-3 py-2 font-battambang text-sm text-ink outline-none focus:border-maroon"
+        />
+        <button
+          id="copy-guest-link-btn"
+          type="button"
+          class="rounded-xl bg-maroon px-4 py-2 font-battambang text-xs font-bold text-parchment transition hover:bg-maroonDeep"
+        >
+          ចម្លង Link
+        </button>
       </div>
+      <p id="guest-link-preview" class="mt-2 break-all font-mono text-[11px] text-ink/70"></p>
     </div>
   </div>
 </section>
 
 <script>
-  (() => {
-    const params = new URLSearchParams(window.location.search);
-    const guestParam = (params.get("to") ?? "").trim();
-    const isHostMode = params.get("host") === "1" || params.get("admin") === "1";
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const guestParam = (params.get("to") ?? "").trim();
+  const isHostMode = params.get("host") === "1" || params.get("admin") === "1";
 
-    const guestDisplay = document.getElementById("guest-name-display");
-    const creatorBox = document.getElementById("guest-link-creator");
-    const nameInput = document.getElementById("guest-name-input");
-    const copyBtn = document.getElementById("copy-guest-link-btn");
-    const previewEl = document.getElementById("guest-link-preview");
-    const cover = document.getElementById("opening-cover");
-    const openBtn = document.getElementById("open-invitation-btn");
+  const guestDisplay = document.getElementById("guest-name-display");
+  const creatorBox = document.getElementById("guest-link-creator");
+  const nameInput = document.getElementById("guest-name-input");
+  const copyBtn = document.getElementById("copy-guest-link-btn");
+  const previewEl = document.getElementById("guest-link-preview");
 
-    // ១. អានឈ្មោះពី URL (?to=)
-    if (guestParam) {
-      guestDisplay.textContent = guestParam;
-      document.title = `ធៀបការជូន ${guestParam}`;
+  const defaultGuestLabel = "ភ្ញៀវកិត្តិយស";
+
+  // ១. បង្ហាញឈ្មោះភ្ញៀវពី URL (?to=)
+  if (guestDisplay) {
+    guestDisplay.textContent = guestParam || defaultGuestLabel;
+  }
+  if (guestParam) {
+    document.title = `ធៀបការជូន ${guestParam}`;
+  }
+
+  // ២. បង្ហាញផ្ទាំងបង្កើត Link តែពេលគ្មាន ?to= ឬមាន ?host=1 / ?admin=1
+  const shouldShowCreator = !guestParam || isHostMode;
+  if (creatorBox) {
+    creatorBox.classList.toggle("hidden", !shouldShowCreator);
+  }
+
+  function buildGuestUrl(name) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("host");
+    url.searchParams.delete("admin");
+    const clean = name.trim();
+    if (clean) {
+      url.searchParams.set("to", clean);
+    } else {
+      url.searchParams.delete("to");
     }
+    return url.toString();
+  }
 
-    // ២. លាក់ផ្ទាំងបង្កើត Link នៅពេលផ្ញើទៅភ្ញៀវ (បង្ហាញតែពេលគ្មាន ?to= ឬមាន ?host=1)
-    const shouldShowCreator = !guestParam || isHostMode;
-    if (creatorBox && shouldShowCreator) {
-      creatorBox.classList.remove("hidden");
+  function syncCreator() {
+    if (!nameInput || !previewEl) return;
+    const clean = nameInput.value.trim();
+    if (guestDisplay) {
+      guestDisplay.textContent = clean || guestParam || defaultGuestLabel;
     }
+    previewEl.textContent = buildGuestUrl(clean);
+  }
 
-    function buildGuestUrl(name) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("host");
-      url.searchParams.delete("admin");
-      const clean = name.trim();
-      if (clean) {
-        url.searchParams.set("to", clean);
-      } else {
-        url.searchParams.delete("to");
+  if (nameInput) {
+    nameInput.value = guestParam;
+    syncCreator();
+    nameInput.addEventListener("input", syncCreator);
+  }
+
+  if (copyBtn && nameInput) {
+    copyBtn.addEventListener("click", async () => {
+      const shareUrl = buildGuestUrl(nameInput.value);
+      let copied = false;
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
       }
-      return url.toString();
-    }
 
-    function syncCreator() {
-      if (!nameInput || !previewEl) return;
-      const clean = nameInput.value.trim();
-      guestDisplay.textContent = clean || guestParam || "ភ្ញៀវកិត្តិយស";
-      previewEl.textContent = buildGuestUrl(clean);
-    }
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
 
-    if (nameInput) {
-      nameInput.value = guestParam;
-      syncCreator();
-      nameInput.addEventListener("input", syncCreator);
-    }
-
-    if (copyBtn && nameInput) {
-      copyBtn.addEventListener("click", async () => {
-        const shareUrl = buildGuestUrl(nameInput.value);
-        let copied = false;
-
-        try {
-          if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(shareUrl);
-            copied = true;
-          }
-        } catch (_) {
-          copied = false;
-        }
-
-        if (!copied) {
-          const ta = document.createElement("textarea");
-          ta.value = shareUrl;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          copied = document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-
-        copyBtn.textContent = copied ? "បានចម្លង!" : "ចម្លងដោយដៃ";
-        setTimeout(() => (copyBtn.textContent = "ចម្លង Link"), 1800);
-      });
-    }
-
+      copyBtn.textContent = copied ? "បានចម្លង!" : "ចម្លងដោយដៃ";
+      setTimeout(() => {
+        copyBtn.textContent = "ចម្លង Link";
+      }, 1800);
+    });
+  }
     // ៣. បើកធៀប
     openBtn?.addEventListener("click", () => {
       cover?.classList.add("hidden");
