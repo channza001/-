@@ -329,11 +329,11 @@
     </div>
   </div>
 </section>
-
 <script>
   (() => {
     const params = new URLSearchParams(window.location.search);
-    const guestParam = (params.get("to") ?? "").trim();
+    // គាំទ្រទាំង ?to= (ចម្បង) និង ?guest= (បម្រុងទុក)
+    const guestParam = (params.get("to") ?? params.get("guest") ?? "").trim();
     const isHostMode = params.get("host") === "1" || params.get("admin") === "1";
 
     const guestDisplay = document.getElementById("guest-name-display");
@@ -344,22 +344,28 @@
     const cover = document.getElementById("opening-cover");
     const openBtn = document.getElementById("open-invitation-btn");
 
-    // ១. អានឈ្មោះពី URL (?to=)
-    if (guestParam) {
-      guestDisplay.textContent = guestParam;
-      document.title = `ធៀបការជូន ${guestParam}`;
+    function applyGuestName(name) {
+      const display = name || "ភ្ញៀវកិត្តិយស";
+      if (guestDisplay) {
+        guestDisplay.textContent = display;
+      }
+      document.title = name ? `ធៀបការជូន ${name}` : "ធៀបការ";
     }
 
-    // ២. លាក់ផ្ទាំងបង្កើត Link នៅពេលផ្ញើទៅភ្ញៀវ (បង្ហាញតែពេលគ្មាន ?to= ឬមាន ?host=1)
+    // ១. អានឈ្មោះពី URL (?to= ឬ ?guest=)
+    applyGuestName(guestParam);
+
+    // ២. បង្ហាញផ្ទាំងបង្កើត Link តែពេលគ្មានឈ្មោះ ឬមាន ?host=1 / ?admin=1
     const shouldShowCreator = !guestParam || isHostMode;
-    if (creatorBox && shouldShowCreator) {
-      creatorBox.classList.remove("hidden");
+    if (creatorBox) {
+      creatorBox.classList.toggle("hidden", !shouldShowCreator);
     }
 
     function buildGuestUrl(name) {
       const url = new URL(window.location.href);
       url.searchParams.delete("host");
       url.searchParams.delete("admin");
+      url.searchParams.delete("guest");
       const clean = name.trim();
       if (clean) {
         url.searchParams.set("to", clean);
@@ -370,10 +376,15 @@
     }
 
     function syncCreator() {
-      if (!nameInput || !previewEl) return;
+      if (!nameInput) return;
       const clean = nameInput.value.trim();
-      guestDisplay.textContent = clean || guestParam || "ភ្ញៀវកិត្តិយស";
-      previewEl.textContent = buildGuestUrl(clean);
+      // បើកំពុងនៅ host mode ឱ្យមើលឃើញឈ្មោះដែលកំពុងវាយ; បើមិនមែន ឱ្យរក្សា guestParam
+      const effectiveName = isHostMode ? (clean || "ភ្ញៀវកិត្តិយស") : (guestParam || clean);
+      applyGuestName(effectiveName === "ភ្ញៀវកិត្តិយស" ? "" : effectiveName);
+
+      if (previewEl) {
+        previewEl.textContent = buildGuestUrl(clean || guestParam);
+      }
     }
 
     if (nameInput) {
