@@ -334,6 +334,7 @@
   (() => {
     const params = new URLSearchParams(window.location.search);
     // គាំទ្រទាំង ?to= (ចម្បង) និង ?guest= (បម្រុងទុក)
+    const codeParam = (params.get("g=01") ?? params.get("code") ?? "").trim();
     const guestParam = (params.get("to") ?? params.get("guest") ?? "").trim();
     const isHostMode = params.get("host") === "1" || params.get("admin") === "1";
 
@@ -468,19 +469,20 @@
       </h2>
 
       <!-- Parents Grid -->
-      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 text-sm sm:text-base">
-        <div class="rounded-2xl border border-gold/30 bg-parchment/60 p-5">
-          <p class="font-serifKh text-xs text-maroon font-battambang">មាតាបិតាកូនប្រុស</p>
-          <p class="mt-2 font-moul  text-white">លោក សែម សូវ</p>
-          <p class="mt-1 font-moul  text-white">អ្នកស្រី ឈង់ យ៉េន</p>
-        </div>
-        <div class="rounded-2xl border border-gold/30 bg-parchment/60 p-5">
-          <p class="font-serifKh text-xs text-maroon font-battambang">មាតាបិតាកូនស្រី</p>
-          <p class="mt-2 font-moul  text-white">លោក ប៊ុន ភ្លៀក</p>
-          <p class="mt-1 font-moul  text-white">អ្នកស្រី ជុន ត្រប់</p>
-        </div>
-      </div>
-
+      <div class="mt-4 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-6">
+  <div class="rounded-lg border border-gold/30 bg-parchment/60 p-2.5 sm:rounded-xl sm:p-5">
+    <p class="font-serifKh text-[10px] leading-tight text-maroon font-battambang sm:text-xs">មាតាបិតាកូនប្រុស</p>
+    <p class="mt-1.5 font-moul text-xs leading-relaxed text-white sm:mt-2 sm:text-base">លោក សែម សូវ</p>
+    <p class="mt-0.5 font-moul text-xs leading-relaxed text-white sm:mt-1 sm:text-base">អ្នកស្រី ឈង់ យ៉េន</p>
+  </div>
+  <div class="rounded-lg border border-gold/30 bg-parchment/60 p-2.5 sm:rounded-xl sm:p-5">
+    <p class="font-serifKh text-[10px] leading-tight text-maroon font-battambang sm:text-xs">មាតាបិតាកូនស្រី</p>
+    <p class="mt-1.5 font-moul text-xs leading-relaxed text-white sm:mt-2 sm:text-base">លោក ប៊ុន ភ្លៀក</p>
+    <p class="mt-0.5 font-moul text-xs leading-relaxed text-white sm:mt-1 sm:text-base">អ្នកស្រី ជុន ត្រប់</p>
+  </div>
+</div>
+      
+                   
       <p class="mt-8 font-battambang text-sm sm:text-base leading-relaxed text-white/85">
         មានកិត្តិយសសូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា និង
          <span id="inline-guest-name" class="font-bold text-moul">ភ្ញៀវកិត្តិយស</span>
@@ -488,20 +490,19 @@
       </p>
 
       <!-- Bride & Groom -->
-      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">
-        <div class="text-center">
-          <span class="block font-serifKh text-xs text-white">កូនប្រុសនាម</span>
-          <span class="mt-1 block font-moul text-xl sm:text-2xl text-goldBright">សូវ រក្សា</span>
-        </div>
-        <div class="flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-maroon text-goldBright font-serifKh text-lg shadow">
-          &amp;
-        </div>
-        <div class="text-center">
-          <span class="block font-serifKh text-xs text-white">កូនស្រីនាម</span>
-          <span class="mt-1 block font-moul text-xl sm:text-2xl text-goldBright">ភ្លៀក ចន្ទ្រា</span>
-        </div>
-      </div>
-
+    <div class="mt-4 flex items-center justify-center gap-2 sm:mt-8 sm:gap-8">
+  <div class="min-w-0 text-center">
+    <span class="block font-serifKh text-[10px] leading-tight text-white sm:text-xs">កូនប្រុសនាម</span>
+    <span class="mt-1 block whitespace-nowrap font-moul text-sm leading-relaxed text-goldBright sm:text-2xl">សូវ រក្សា</span>
+  </div>
+  <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold bg-maroon font-serifKh text-xs text-goldBright shadow sm:h-12 sm:w-12 sm:text-lg">
+    &amp;
+  </div>
+  <div class="min-w-0 text-center">
+    <span class="block font-serifKh text-[10px] leading-tight text-white sm:text-xs">កូនស្រីនាម</span>
+    <span class="mt-1 block whitespace-nowrap font-moul text-sm leading-relaxed text-goldBright sm:text-2xl">ភ្លៀក ចន្ទ្រា</span>
+  </div>
+</div>
       <p class="mt-8 font-battambang text-sm sm:text-base text-white/80">
         ដែលនឹងប្រព្រឹត្តទៅរយៈពេល ២ ថ្ងៃ (ថ្ងៃទី ១៣ និង ១៤ ខែមករា ឆ្នាំ២០២៧)នៅគេហដ្ឋានខាងស្រី ក្នុងភូមិបេង ឃុំដានរុន ស្រុកសូទ្រនិគម ខេត្តសៀមរាប
         វត្តមានដ៏ឧត្តុង្គឧត្តមរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ធំធេង និងជាពរជ័យដល់គូស្វាមីភរិយាថ្មី។
@@ -549,16 +550,16 @@
           </div>
           <ul class="space-y-4 font-battambang text-sm sm:text-base text-ink/90">
             <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
-              <span class="font-bold text-maroon">រសៀល (ប្រមាណ ១៤:០០)៖</span>
-              ពិធីក្រុងពាលី និងចូលរោងជ័យ
+              <span class="font-bold text-maroon">រសៀល (ម៉ោង ២:០០នាទី)៖</span>
+              ពិធីក្រុងពាលី
             </li>
             <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
-              <span class="font-bold text-maroon">ល្ងាច (ប្រមាណ ១៧:០០)៖</span>
-              ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត (សុំសេចក្តីសុខ និងសិរីសួស្តី)
+              <span class="font-bold text-maroon">រសៀល (ម៉ោង ៣:០០នាទី)៖</span>
+              ពិធីកាត់សក់បង្កក់សិរី
             </li>
             <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
-              <span class="font-bold text-maroon">យប់ (ប្រមាណ ១៨:០០)៖</span>
-              ទទួលភ្ញៀវពិសាអាហារពេលល្ងាច
+              <span class="font-bold text-maroon">ល្ងាច (ម៉ោង ៥:០០នាទី)៖</span>
+              ពិសាភោជនាហារពេលល្ងាច
             </li>
           </ul>
         </div>
@@ -571,23 +572,23 @@
           </div>
           <ul class="space-y-4 font-battambang text-sm sm:text-base text-ink/90">
             <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
-              <span class="font-bold text-maroon">ព្រឹកព្រលឹម (ប្រមាណ ០៦:០០)៖</span>
-              ពិធីហែជំនូន (កំណត់) ចូលរោង
+              <span class="font-bold text-maroon">ព្រឹកព្រលឹម (ម៉ោង ៦:៣០នាទី)៖</span>
+              ពិធីហែជំនូន 
             </li>
             <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
-              <span class="font-bold text-maroon">ព្រឹក (ប្រមាណ ០៧:៣០)៖</span>
-              ពិធីរាប់បាត្រ/សែនព្រេនមេបា និងពិសាស្លា
+              <span class="font-bold text-maroon">ព្រឹក (ម៉ោង ៩:០០នាទី)៖</span>
+              ពិធីសំពះផ្ទឹម សែនចងដៃ
             </li>
-            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+            <!--<li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
               <span class="font-bold text-maroon">ជិតថ្ងៃត្រង់ (ប្រមាណ ០៩:៣០)៖</span>
               ពិធីកាត់សក់បង្កក់សិរី សំពះផ្ទឹម ចងដៃ និងបង្វិលពពិល
+            </li> -->
+            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
+              <span class="font-bold text-maroon">ថ្ងៃត្រង់ (ម៉ោង ១១:០០នាទី)៖</span>
+              ពិសារអាហារថ្ងៃត្រង់
             </li>
             <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
-              <span class="font-bold text-maroon">ថ្ងៃត្រង់ (ប្រមាណ ១១:០០)៖</span>
-              ពិសាអាហារថ្ងៃត្រង់ជូនភ្ញៀវកិត្តិយស
-            </li>
-            <li class="relative pl-5 before:absolute before:left-0 before:top-2.5 before:h-2.5 before:w-2.5 before:rotate-45 before:bg-gold">
-              <span class="font-bold text-maroon">ល្ងាច (ប្រមាណ ១៦:០០)៖</span>
+              <span class="font-bold text-maroon">ល្ងាច (ម៉ោង ៤:០០នាទី)៖</span>
               ទទួលភ្ញៀវពិសាភោជនាហារពេលល្ងាច
             </li>
           </ul>
