@@ -193,8 +193,8 @@
 <body class="selection:bg-maroon selection:text-parchment">
 
   <!-- Optional audio element hook (falls back smoothly to Web Audio API pentatonic synthesizer) -->
-   <audio id="plengkhmer" preload="auto" loop>
-  <source src="plengkhmer.mp3" type="audio/mpeg" />
+   <audio id="គូគ្រង"auto" loop>
+  <source src="គូគ្រង.mp3" type="audio/mpeg" />
 </audio>
 
 <!-- Floating Flowers & Butterflies Layer -->
@@ -269,10 +269,11 @@
       <div class="mx-auto max-w-md rounded-2xl border border-gold/45 bg-parchment/90 px-5 py-5 shadow-inner backdrop-blur-[1px]">
   <p class="font-battambang text-xs sm:text-sm text-ink/75">
     សូមគោរពអញ្ជើញ
-  </p>
-  <p id="guest-greeting" class="mt-1.5 font-moul text-xl sm:text-2xl text-maroon">
-    <span id="guest-name-display">ភ្ញៀវកិត្តិយស</span>
-  </p>
+
+    <p id="guest-greeting" class="mt-1.5 font-moul text-xl sm:text-2xl text-maroon">
+  <span id="guest-name-display">ភ្ញៀវកិត្តិយស</span>
+</p>
+
   <p class="mt-2 font-battambang text-xs text-ink/70">
     ចូលរួមជាកិត្តិយសក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ
   </p>
@@ -349,9 +350,21 @@
       if (guestDisplay) {
         guestDisplay.textContent = display;
       }
-      document.title = name ? `ធៀបការជូន ${name}` : "ធៀបការ";
-    }
-
+      document.title = name ? `ធៀបការជូន ${name}` : "សិរីសួស្ដីអាពាហ៍ពិពាហ៍ រក្សា និង ចន្រ្ទា";
+    } 
+     document.addEventListener("DOMContentLoaded", () => {               
+       const params = new URLSearchParams(window.location.search);     
+       // គាំទ្រទាំង ?to= និង ?guest=                                        
+       const rawName = params.get("to") || params.get("guest");        
+       const displayEl = document.getElementById("guest-name-display");
+       if (rawName && displayEl) {                                     
+         // សម្អាតដកឃ្លា និងការពារ XSS ដោយប្រើ textContent                       
+         const cleanName = rawName.trim();                             
+         if (cleanName.length > 0) {                                   
+           displayEl.textContent = cleanName;                          
+         }                                                             
+       }                                                               
+     });                                                               
     // ១. អានឈ្មោះពី URL (?to= ឬ ?guest=)
     applyGuestName(guestParam);
 
@@ -422,7 +435,8 @@
         setTimeout(() => (copyBtn.textContent = "ចម្លង Link"), 1800);
       });
     }
-
+    function openInvitation() {
+            alert("សូមស្វាគមន៍មកកាន់ពិធីមង្គលការរបស់ រក្សា & ចន្រ្ទា!\n(អ្នកអាចដាក់តំណភ្ជាប់ទៅទំព័រធៀបការពេញលេញនៅត្រង់នេះ)"); }
     // ៣. បើកធៀប
     openBtn?.addEventListener("click", () => {
       cover?.classList.add("hidden");
@@ -469,7 +483,7 @@
 
       <p class="mt-8 font-battambang text-sm sm:text-base leading-relaxed text-white/85">
         មានកិត្តិយសសូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា និង
-         <span id="inline-guest-name" class="font-bold text-moul"></span>
+         <span id="inline-guest-name" class="font-bold text-moul">ភ្ញៀវកិត្តិយស</span>
         ចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយសក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍របស់កូនប្រុស-កូនស្រីយើងខ្ញុំ៖
       </p>
 
@@ -938,7 +952,7 @@
           }
         }
       }
-      const audio = document.getElementById('plengkhmer');
+      const audio = document.getElementById('គូគ្រង');
 const openingCover = document.getElementById('opening-cover');
 const openBtn = document.getElementById('open-invitation-btn'); // ប្តូរទៅ id ប៊ូតុងបើកធៀបរបស់អ្នក
 const musicToggle = document.getElementById('music-toggle');
@@ -1088,12 +1102,12 @@ const timer = setInterval(updateCountdown, 1000);
       // 6. Gallery (Exactly 6 romantic cards + Lightbox)
       // -------------------------------------------------------------------
       const memories = [
-  { title: 'អនុស្សាវរីយ៍ទី១ — សួនផ្កាឈូករ័ត្ន', hue1: '#6E1A1A', hue2: '#2E1A14', image: 'angkor-wat-3.jpg' },
-  { title: 'អនុស្សាវរីយ៍ទី២ — ប្រាសាទបុរាណ', hue1: '#490B11', hue2: '#D4AF37', image: 'images.jfif' },
-  { title: 'អនុស្សាវរីយ៍ទី៣ — សម្លៀកបំពាក់ប្រពៃណី', hue1: '#7D1D27', hue2: '#E5C158', image: '1.png' },
-  { title: 'អនុស្សាវរីយ៍ទី៤ — មាត់ទន្លេពេលល្ងាច', hue1: '#5C1219', hue2: '#C59B27', image: 'test/images-4.jpg' },
-  { title: 'អនុស្សាវរីយ៍ទី៥ — ស្នាមញញឹមដ៏ផ្អែមល្ហែម', hue1: '#6E141C', hue2: '#F0D78C', image: 'test/images-5.jpg' },
-  { title: 'អនុស្សាវរីយ៍ទី៦ — ពាក្យសន្យានិរន្តរ៍', hue1: '#490B11', hue2: '#C59B27', image: 'test/images-6.jpg' }
+  { title: 'អនុស្សាវរីយ៍ទី១ — ឈុតប្រពៃណីខ្មែរ-មុខកសិណប្រាសាទអង្គរវត្ត', hue1: '#6E1A1A', hue2: '#2E1A14', image: 'KRL_5472.jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី២ — ឈុតប្រពៃណីខ្មែរ-មុខស្រះខាងជើងមុខប្រាសាទអង្គរវត្ត', hue1: '#490B11', hue2: '#D4AF37', image: 'KRL_5809.jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី៣ — ឈុតសម័យលង្វែក-មុខកំពង់ទឹកខាងកើតប្រាសាទព្រះខ័ន', hue1: '#7D1D27', hue2: '#E5C158', image: 'KRL_6046.jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី៤ — ឈុតសម័យលង្វែក-ជណ្ដើរឡើងទៅកំពង់ទឹកខាងកើត', hue1: '#5C1219', hue2: '#C59B27', image: 'KRL_6269 (2).jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី៥ — ឈុតFreeStyle-វាលស្មៅលានជល់ដំរី', hue1: '#6E141C', hue2: '#F0D78C', image: 'KRL_6856.jpg' },
+  { title: 'អនុស្សាវរីយ៍ទី៦ — ឈុតFreeStyle-ក្លោងទ្វារតាកាវ', hue1: '#490B11', hue2: '#C59B27', image: '1T8A1321.jpg' }
 ];
 
 const galleryGrid = document.getElementById('gallery-grid');
